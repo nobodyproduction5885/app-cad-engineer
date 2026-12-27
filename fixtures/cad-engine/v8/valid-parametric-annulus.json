@@ -1,0 +1,70 @@
+{
+  "protocolVersion": 8,
+  "requestId": "fixture-v8-annulus",
+  "command": {
+    "type": "evaluate-document",
+    "document": {
+      "documentVersion": 4,
+      "units": "millimeter",
+      "sketches": [
+        {
+          "id": "annulus",
+          "name": "Parametric annulus",
+          "plane": "xy",
+          "entities": [
+            {
+              "type": "circle",
+              "id": "outer",
+              "center": { "x": 0.0, "y": 0.0 },
+              "radius": 4.75
+            },
+            {
+              "type": "circle",
+              "id": "inner",
+              "center": { "x": 0.25, "y": -0.125 },
+              "radius": 1.75
+            }
+          ],
+          "constraints": [
+            {
+              "type": "fixed-point",
+              "id": "origin",
+              "point": { "entityId": "outer", "point": "center" },
+              "position": { "x": 0.0, "y": 0.0 }
+            },
+            {
+              "type": "concentric",
+              "id": "shared-center",
+              "firstCurveId": "outer",
+              "secondCurveId": "inner"
+            },
+            {
+              "type": "radial-dimension",
+              "id": "outer-radius",
+              "curveId": "outer",
+              "mode": "radius",
+              "value": 5.0
+            },
+            {
+              "type": "radial-dimension",
+              "id": "inner-diameter",
+              "curveId": "inner",
+              "mode": "diameter",
+              "value": 4.0
+            }
+          ]
+        }
+      ],
+      "features": [
+        {
+          "type": "extrude",
+          "id": "ring",
+          "name": "Ring",
+          "sketchId": "annulus",
+          "distance": 3.0,
+          "operation": "new-body"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "documentVersion": 6,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "s",
+      "name": "Arc center",
+      "plane": "xy",
+      "entities": [
+        { "type": "line", "id": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 3, "y": 0 } },
+        { "type": "arc", "id": "arc", "center": { "x": 3, "y": 0 }, "radius": 1, "startAngle": 0, "endAngle": 3.141592653589793 }
+      ],
+      "constraints": [
+        { "type": "coincident", "id": "contact", "first": { "entityId": "line", "point": "end" }, "second": { "entityId": "arc", "point": "center" } },
+        { "type": "tangent", "id": "tangent", "first": { "entityId": "line", "point": "end" }, "second": { "entityId": "arc", "point": "center" } }
+      ]
+    }
+  ],
+  "features": []
+}

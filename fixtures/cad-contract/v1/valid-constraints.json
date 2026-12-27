@@ -1,0 +1,41 @@
+{
+  "documentVersion": 1,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "sketch-constrained",
+      "name": "Constrained line",
+      "plane": "xy",
+      "entities": [
+        {
+          "type": "line",
+          "id": "line-constrained",
+          "start": { "x": 0.0, "y": 0.0 },
+          "end": { "x": 25.0, "y": 0.0 }
+        },
+        {
+          "type": "circle",
+          "id": "circle-constrained",
+          "center": { "x": 30.0, "y": 0.0 },
+          "radius": 3.0
+        }
+      ],
+      "constraints": [
+        {
+          "type": "distance",
+          "id": "constraint-distance",
+          "first": { "entityId": "line-constrained", "point": "start" },
+          "second": { "entityId": "line-constrained", "point": "end" },
+          "value": 25.0
+        },
+        {
+          "type": "fixed-point",
+          "id": "constraint-fixed",
+          "point": { "entityId": "circle-constrained", "point": "center" },
+          "position": { "x": 30.0, "y": 0.0 }
+        }
+      ]
+    }
+  ],
+  "features": []
+}

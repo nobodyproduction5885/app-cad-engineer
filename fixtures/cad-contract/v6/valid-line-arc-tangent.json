@@ -1,0 +1,20 @@
+{
+  "documentVersion": 6,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "s",
+      "name": "Tangent",
+      "plane": "xy",
+      "entities": [
+        { "type": "line", "id": "line", "start": { "x": 0, "y": 1 }, "end": { "x": 3, "y": 1 } },
+        { "type": "arc", "id": "arc", "center": { "x": 3, "y": 0 }, "radius": 1, "startAngle": 1.5707963267948966, "endAngle": -1.5707963267948966 }
+      ],
+      "constraints": [
+        { "type": "coincident", "id": "contact", "first": { "entityId": "line", "point": "end" }, "second": { "entityId": "arc", "point": "start" } },
+        { "type": "tangent", "id": "tangent", "first": { "entityId": "line", "point": "end" }, "second": { "entityId": "arc", "point": "start" } }
+      ]
+    }
+  ],
+  "features": []
+}

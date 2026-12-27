@@ -1,0 +1,106 @@
+{
+  "protocolVersion": 9,
+  "requestId": "oblique-arc",
+  "command": {
+    "type": "evaluate-document",
+    "document": {
+      "documentVersion": 5,
+      "units": "millimeter",
+      "sketches": [
+        {
+          "id": "s",
+          "name": "oblique-arc",
+          "plane": "xy",
+          "entities": [
+            {
+              "type": "arc",
+              "id": "a",
+              "center": {
+                "x": 0,
+                "y": 0
+              },
+              "radius": 2,
+              "startAngle": 0.3,
+              "endAngle": 1.8
+            },
+            {
+              "type": "line",
+              "id": "l",
+              "start": {
+                "x": 1.7551651237807455,
+                "y": 0.958851077208406
+              },
+              "end": {
+                "x": -0.8322936730942848,
+                "y": 1.8185948536513634
+              }
+            }
+          ],
+          "constraints": [
+            {
+              "type": "fixed-point",
+              "id": "center",
+              "point": {
+                "entityId": "a",
+                "point": "center"
+              },
+              "position": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "type": "fixed-point",
+              "id": "first",
+              "point": {
+                "entityId": "l",
+                "point": "start"
+              },
+              "position": {
+                "x": 1.7551651237807455,
+                "y": 0.958851077208406
+              }
+            },
+            {
+              "type": "fixed-point",
+              "id": "second",
+              "point": {
+                "entityId": "l",
+                "point": "end"
+              },
+              "position": {
+                "x": -0.8322936730942848,
+                "y": 1.8185948536513634
+              }
+            },
+            {
+              "type": "coincident",
+              "id": "join-first",
+              "first": {
+                "entityId": "a",
+                "point": "start"
+              },
+              "second": {
+                "entityId": "l",
+                "point": "start"
+              }
+            },
+            {
+              "type": "coincident",
+              "id": "join-second",
+              "first": {
+                "entityId": "a",
+                "point": "end"
+              },
+              "second": {
+                "entityId": "l",
+                "point": "end"
+              }
+            }
+          ]
+        }
+      ],
+      "features": []
+    }
+  }
+}

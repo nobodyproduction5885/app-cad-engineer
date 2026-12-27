@@ -1,0 +1,13 @@
+{
+  "protocolVersion": 1,
+  "requestId": "request-unsupported",
+  "command": {
+    "type": "create-mesh",
+    "document": {
+      "documentVersion": 1,
+      "units": "millimeter",
+      "sketches": [],
+      "features": []
+    }
+  }
+}

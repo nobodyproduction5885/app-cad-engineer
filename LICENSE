@@ -1,0 +1,48 @@
+# Proprietary Source-Available Evaluation License
+
+Copyright (c) 2025–2026 Nobody Production. All rights reserved.
+
+## 1. Status
+
+This repository is publicly visible for inspection and evaluation. Public visibility does **not** make the software open source and does not grant any rights except those stated in this license.
+
+## 2. Limited permission
+
+Subject to the restrictions below, you may access, download, clone, compile, run, and privately modify the software solely for your own personal, non-commercial evaluation, research, and educational review.
+
+## 3. Restrictions
+
+Without prior written permission from the copyright holder, you may not:
+
+- use the software or any derivative work for a commercial purpose;
+- redistribute, republish, sublicense, sell, rent, host, or provide the software or any derivative work to another person or organization;
+- deploy the software as a public, hosted, production, or customer-facing service;
+- use the software to make or support engineering, manufacturing, fabrication, construction, safety-critical, regulatory, or dimensional-verification decisions;
+- remove or alter copyright, license, attribution, trademark, or proprietary notices; or
+- use the names, logos, or trademarks of Nobody Production or Nobodyworld to endorse or promote a product or service.
+
+Private modifications made solely for the permitted evaluation purpose must remain private and are not authorized for redistribution or production use.
+
+## 4. No confidentiality claim
+
+The publicly accessible source code is not represented as confidential or as a trade secret. All ownership and copyright rights remain reserved.
+
+## 5. Experimental software
+
+The software is a pre-alpha research prototype. It is not a production CAD system and is not intended or approved for engineering, manufacturing, fabrication, safety-critical use, regulatory compliance, or dimensional verification.
+
+## 6. No warranty
+
+THE SOFTWARE IS PROVIDED “AS IS” AND “AS AVAILABLE,” WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, RELIABILITY, SECURITY, OR RESULTS.
+
+## 7. Limitation of liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER AND CONTRIBUTORS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, CONSEQUENTIAL, OR OTHER DAMAGES ARISING FROM ACCESS TO, USE OF, RELIANCE ON, OR INABILITY TO USE THE SOFTWARE.
+
+## 8. Termination
+
+The limited permission granted by this license terminates automatically if you violate its terms. Upon termination, you must stop using the software and delete copies in your possession or control, except where retention is required by law.
+
+## 9. Other permissions
+
+Any use not expressly permitted by this license requires separate written permission from the copyright holder. Licensing inquiries may be directed to the repository owner through the contact methods published on the Nobodyworld GitHub profile.

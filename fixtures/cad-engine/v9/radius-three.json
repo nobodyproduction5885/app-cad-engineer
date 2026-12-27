@@ -1,0 +1,112 @@
+{
+  "protocolVersion": 9,
+  "requestId": "radius-three",
+  "command": {
+    "type": "evaluate-document",
+    "document": {
+      "documentVersion": 5,
+      "units": "millimeter",
+      "sketches": [
+        {
+          "id": "d",
+          "name": "D profile",
+          "plane": "xy",
+          "entities": [
+            {
+              "type": "line",
+              "id": "diameter",
+              "start": {
+                "x": -2,
+                "y": 0
+              },
+              "end": {
+                "x": 2,
+                "y": 0
+              }
+            },
+            {
+              "type": "arc",
+              "id": "arc",
+              "center": {
+                "x": 0,
+                "y": 0
+              },
+              "radius": 2,
+              "startAngle": 0,
+              "endAngle": 3.141592653589793
+            }
+          ],
+          "constraints": [
+            {
+              "type": "fixed-point",
+              "id": "origin",
+              "point": {
+                "entityId": "arc",
+                "point": "center"
+              },
+              "position": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "type": "horizontal",
+              "id": "horizontal",
+              "lineId": "diameter"
+            },
+            {
+              "type": "point-on-line",
+              "id": "center-on-diameter",
+              "point": {
+                "entityId": "arc",
+                "point": "center"
+              },
+              "lineId": "diameter"
+            },
+            {
+              "type": "radial-dimension",
+              "id": "radius",
+              "curveId": "arc",
+              "mode": "radius",
+              "value": 3
+            },
+            {
+              "type": "coincident",
+              "id": "start-connection",
+              "first": {
+                "entityId": "diameter",
+                "point": "end"
+              },
+              "second": {
+                "entityId": "arc",
+                "point": "start"
+              }
+            },
+            {
+              "type": "coincident",
+              "id": "end-connection",
+              "first": {
+                "entityId": "diameter",
+                "point": "start"
+              },
+              "second": {
+                "entityId": "arc",
+                "point": "end"
+              }
+            }
+          ]
+        }
+      ],
+      "features": [
+        {
+          "type": "extrude",
+          "id": "body",
+          "name": "D body",
+          "sketchId": "d",
+          "distance": 3,
+          "operation": "new-body"
+        }
+      ]
+    }
+  }
+}

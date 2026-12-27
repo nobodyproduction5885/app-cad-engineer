@@ -1,0 +1,25 @@
+[package]
+name = "geometry-kernel"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license-file.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+nalgebra = { workspace = true }
+parry3d = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+spade = { workspace = true }
+
+# WASM support
+wasm-bindgen = { workspace = true }
+js-sys = { workspace = true }
+web-sys = { workspace = true, features = ["console"] }
+console_error_panic_hook = { workspace = true }
+
+[dev-dependencies]
+approx = "0.5"

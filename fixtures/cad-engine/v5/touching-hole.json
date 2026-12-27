@@ -1,0 +1,12 @@
+{
+  "protocolVersion": 5,
+  "requestId": "fixture-v5-touching-hole",
+  "command": { "type": "evaluate-document", "document": {
+    "documentVersion": 1, "units": "millimeter",
+    "sketches": [{ "id": "touching", "name": "Touching hole", "plane": "xy", "entities": [
+      { "type": "circle", "id": "outer", "center": { "x": 0, "y": 0 }, "radius": 3 },
+      { "type": "circle", "id": "hole", "center": { "x": 2, "y": 0 }, "radius": 1 }
+    ], "constraints": [] }],
+    "features": [{ "type": "extrude", "id": "body", "name": "Body", "sketchId": "touching", "distance": 2 }]
+  } }
+}

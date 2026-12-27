@@ -1,0 +1,40 @@
+{
+  "protocolVersion": 6,
+  "requestId": "fixture-v6-history",
+  "command": {
+    "type": "evaluate-document",
+    "document": {
+      "documentVersion": 2,
+      "units": "millimeter",
+      "sketches": [
+        { "id": "seed-sketch", "name": "Seed", "plane": "xy", "entities": [
+          { "type": "line", "id": "seed-a", "start": { "x": 0, "y": 0 }, "end": { "x": 4, "y": 0 } },
+          { "type": "line", "id": "seed-b", "start": { "x": 4, "y": 0 }, "end": { "x": 4, "y": 3 } },
+          { "type": "line", "id": "seed-c", "start": { "x": 4, "y": 3 }, "end": { "x": 0, "y": 3 } },
+          { "type": "line", "id": "seed-d", "start": { "x": 0, "y": 3 }, "end": { "x": 0, "y": 0 } }
+        ], "constraints": [] },
+        { "id": "join-sketch", "name": "Join", "plane": "xy", "entities": [
+          { "type": "line", "id": "join-a", "start": { "x": 3, "y": 1 }, "end": { "x": 6, "y": 1 } },
+          { "type": "line", "id": "join-b", "start": { "x": 6, "y": 1 }, "end": { "x": 6, "y": 2 } },
+          { "type": "line", "id": "join-c", "start": { "x": 6, "y": 2 }, "end": { "x": 3, "y": 2 } },
+          { "type": "line", "id": "join-d", "start": { "x": 3, "y": 2 }, "end": { "x": 3, "y": 1 } }
+        ], "constraints": [] },
+        { "id": "cut-sketch", "name": "Cut", "plane": "xy", "entities": [
+          { "type": "line", "id": "cut-a", "start": { "x": 1, "y": 1 }, "end": { "x": 2, "y": 1 } },
+          { "type": "line", "id": "cut-b", "start": { "x": 2, "y": 1 }, "end": { "x": 2, "y": 2 } },
+          { "type": "line", "id": "cut-c", "start": { "x": 2, "y": 2 }, "end": { "x": 1, "y": 2 } },
+          { "type": "line", "id": "cut-d", "start": { "x": 1, "y": 2 }, "end": { "x": 1, "y": 1 } }
+        ], "constraints": [] },
+        { "id": "circle-sketch", "name": "Cylinder", "plane": "xy", "entities": [
+          { "type": "circle", "id": "circle-edge", "center": { "x": 10, "y": 0 }, "radius": 1 }
+        ], "constraints": [] }
+      ],
+      "features": [
+        { "type": "extrude", "id": "seed", "name": "Seed", "sketchId": "seed-sketch", "distance": 2, "operation": "new-body" },
+        { "type": "extrude", "id": "join", "name": "Join", "sketchId": "join-sketch", "distance": 2, "operation": "join", "targetBodyId": "seed" },
+        { "type": "extrude", "id": "cut", "name": "Cut", "sketchId": "cut-sketch", "distance": 2, "operation": "cut", "targetBodyId": "seed" },
+        { "type": "extrude", "id": "cylinder", "name": "Cylinder", "sketchId": "circle-sketch", "distance": 2, "operation": "new-body" }
+      ]
+    }
+  }
+}

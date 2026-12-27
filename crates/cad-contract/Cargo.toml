@@ -1,0 +1,19 @@
+[package]
+name = "cad-contract"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license-file.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["wasm-export"]
+wasm-export = []
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_path_to_error = { workspace = true }
+wasm-bindgen = { workspace = true }

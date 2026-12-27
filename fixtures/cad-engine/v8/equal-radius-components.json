@@ -1,0 +1,59 @@
+{
+  "protocolVersion": 8,
+  "requestId": "fixture-v8-equal-radius-components",
+  "command": {
+    "type": "evaluate-document",
+    "document": {
+      "documentVersion": 4,
+      "units": "millimeter",
+      "sketches": [
+        {
+          "id": "mean-three",
+          "name": "Unanchored source-order mean",
+          "plane": "xy",
+          "entities": [
+            { "type": "circle", "id": "mean-a", "center": { "x": 0, "y": 0 }, "radius": 1 },
+            { "type": "circle", "id": "mean-b", "center": { "x": 4, "y": 0 }, "radius": 3 },
+            { "type": "arc", "id": "mean-c", "center": { "x": 8, "y": 0 }, "radius": 10, "startAngle": 0.25, "endAngle": 2.75 }
+          ],
+          "constraints": [
+            { "type": "equal-radius", "id": "mean-link-a", "firstCurveId": "mean-a", "secondCurveId": "mean-b" },
+            { "type": "equal-radius", "id": "mean-link-b", "firstCurveId": "mean-b", "secondCurveId": "mean-c" }
+          ]
+        },
+        {
+          "id": "disconnected",
+          "name": "Disconnected means",
+          "plane": "xy",
+          "entities": [
+            { "type": "circle", "id": "disc-a", "center": { "x": 0, "y": 10 }, "radius": 1 },
+            { "type": "circle", "id": "disc-b", "center": { "x": 4, "y": 10 }, "radius": 3 },
+            { "type": "circle", "id": "disc-c", "center": { "x": 8, "y": 10 }, "radius": 2 },
+            { "type": "circle", "id": "disc-d", "center": { "x": 14, "y": 10 }, "radius": 6 }
+          ],
+          "constraints": [
+            { "type": "equal-radius", "id": "disc-link-a", "firstCurveId": "disc-a", "secondCurveId": "disc-b" },
+            { "type": "equal-radius", "id": "disc-link-b", "firstCurveId": "disc-c", "secondCurveId": "disc-d" }
+          ]
+        },
+        {
+          "id": "anchored",
+          "name": "Compatible exact anchors",
+          "plane": "xy",
+          "entities": [
+            { "type": "circle", "id": "anchor-a", "center": { "x": 0, "y": 20 }, "radius": 1 },
+            { "type": "circle", "id": "anchor-b", "center": { "x": 5, "y": 20 }, "radius": 5 },
+            { "type": "circle", "id": "anchor-c", "center": { "x": 10, "y": 20 }, "radius": 7 }
+          ],
+          "constraints": [
+            { "type": "equal-radius", "id": "anchor-link-a", "firstCurveId": "anchor-a", "secondCurveId": "anchor-b" },
+            { "type": "equal-radius", "id": "anchor-link-b", "firstCurveId": "anchor-b", "secondCurveId": "anchor-c" },
+            { "type": "radial-dimension", "id": "anchor-radius", "curveId": "anchor-a", "mode": "radius", "value": 3 },
+            { "type": "radial-dimension", "id": "anchor-diameter", "curveId": "anchor-c", "mode": "diameter", "value": 6 }
+          ]
+        }
+      ],
+      "features": []
+    }
+  }
+}

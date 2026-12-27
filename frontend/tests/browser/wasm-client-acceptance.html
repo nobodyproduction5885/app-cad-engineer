@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>CAD Engine WebGL2 Workspace Acceptance</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background: #07101a;
+        color: #e7eef6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+      }
+      main {
+        display: grid;
+        gap: 1rem;
+        margin: 0 auto;
+        max-width: 72rem;
+        padding: 1.25rem;
+      }
+      h1,
+      p {
+        margin: 0;
+      }
+      .instructions {
+        color: #adc0d4;
+        line-height: 1.5;
+      }
+      .toolbar,
+      .distance-form {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      button,
+      input {
+        background: #142538;
+        border: 1px solid #46617d;
+        border-radius: 0.35rem;
+        color: inherit;
+        font: inherit;
+        min-height: 2.5rem;
+        padding: 0.45rem 0.7rem;
+      }
+      button:hover:not(:disabled) {
+        background: #1b3650;
+      }
+      button:disabled,
+      input:disabled {
+        cursor: wait;
+        opacity: 0.55;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      canvas:focus-visible {
+        outline: 3px solid #72c8ff;
+        outline-offset: 3px;
+      }
+      #viewport-container {
+        background: #09111a;
+        border: 1px solid #2d455e;
+        border-radius: 0.5rem;
+        height: 360px;
+        max-width: 100%;
+        overflow: hidden;
+        width: 640px;
+      }
+      #solid-canvas {
+        display: block;
+        height: 100%;
+        touch-action: none;
+        width: 100%;
+      }
+      #status {
+        border-left: 0.25rem solid #50c878;
+        padding-left: 0.75rem;
+      }
+      #result {
+        background: #0d1b2a;
+        border: 1px solid #263d55;
+        border-radius: 0.5rem;
+        max-height: 28rem;
+        overflow: auto;
+        padding: 1rem;
+        white-space: pre-wrap;
+      }
+      label {
+        color: #cad8e6;
+      }
+      input {
+        width: 7rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>CAD Engine WebGL2 Workspace Acceptance</h1>
+      <p class="instructions" id="viewport-instructions">
+        Primary drag or arrow keys orbit. Shift + primary drag or Shift + arrow
+        keys pan. Wheel, +, and − zoom. Home, 0, or F resets the fitted camera.
+      </p>
+      <div class="toolbar" aria-label="Viewport acceptance controls">
+        <button id="orbit-button" type="button" aria-label="Orbit camera">Orbit</button>
+        <button id="pan-button" type="button" aria-label="Pan camera">Pan</button>
+        <button id="zoom-in-button" type="button" aria-label="Zoom in">Zoom in</button>
+        <button id="zoom-out-button" type="button" aria-label="Zoom out">Zoom out</button>
+        <button id="reset-button" type="button" aria-label="Reset and fit camera">
+          Reset / Fit
+        </button>
+        <button id="resize-button" type="button" aria-label="Toggle viewport size">
+          Resize
+        </button>
+        <button id="dpr-button" type="button" aria-label="Toggle simulated device pixel ratio">
+          Toggle DPR
+        </button>
+      </div>
+      <div id="viewport-container">
+        <canvas
+          id="solid-canvas"
+          tabindex="0"
+          role="img"
+          aria-describedby="viewport-instructions"
+          aria-label="WebGL2 rendering of the generated protocol-v2 extrusion mesh"
+        ></canvas>
+      </div>
+      <form id="distance-form" class="distance-form">
+        <label for="distance-input">Extrusion distance (mm)</label>
+        <input
+          id="distance-input"
+          name="distance"
+          type="number"
+          min="0.001"
+          step="0.5"
+          value="2"
+          required
+        />
+        <button id="apply-distance-button" type="button">Apply distance</button>
+        <button id="update-sketch-button" type="button">Update unchanged sketch</button>
+        <button id="save-button" type="button">Save and reconstruct</button>
+        <button id="open-profile-button" type="button">Evaluate open profile</button>
+      </form>
+      <p id="status" role="status">Running browser acceptance…</p>
+      <pre id="result" aria-label="Acceptance evidence"></pre>
+    </main>
+    <script type="module" src="./wasm-client-acceptance.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "documentVersion": 1,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "sketch-radius",
+      "name": "Invalid radius",
+      "plane": "xy",
+      "entities": [
+        {
+          "type": "circle",
+          "id": "circle-radius",
+          "center": { "x": 0.0, "y": 0.0 },
+          "radius": 0.0
+        }
+      ],
+      "constraints": []
+    }
+  ],
+  "features": []
+}

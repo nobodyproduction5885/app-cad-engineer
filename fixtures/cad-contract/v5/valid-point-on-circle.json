@@ -1,0 +1,77 @@
+{
+  "documentVersion": 5,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "s",
+      "name": "Circle DOF",
+      "plane": "xy",
+      "entities": [
+        {
+          "type": "circle",
+          "id": "c",
+          "center": {
+            "x": 0,
+            "y": 0
+          },
+          "radius": 2
+        },
+        {
+          "type": "line",
+          "id": "l",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "end": {
+            "x": 2,
+            "y": 0
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "type": "fixed-point",
+          "id": "center",
+          "point": {
+            "entityId": "c",
+            "point": "center"
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "radial-dimension",
+          "id": "radius",
+          "curveId": "c",
+          "mode": "radius",
+          "value": 3
+        },
+        {
+          "type": "coincident",
+          "id": "join",
+          "first": {
+            "entityId": "c",
+            "point": "center"
+          },
+          "second": {
+            "entityId": "l",
+            "point": "start"
+          }
+        },
+        {
+          "type": "point-on-circle",
+          "id": "incidence",
+          "point": {
+            "entityId": "l",
+            "point": "end"
+          },
+          "circleId": "c"
+        }
+      ]
+    }
+  ],
+  "features": []
+}

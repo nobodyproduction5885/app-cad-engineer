@@ -1,0 +1,18 @@
+[package]
+name = "cad-engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license-file.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+cad-contract = { path = "../cad-contract", default-features = false }
+constraint-solver = { path = "../constraint-solver" }
+geometry-kernel = { path = "../geometry-kernel" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_path_to_error = { workspace = true }
+wasm-bindgen = { workspace = true }

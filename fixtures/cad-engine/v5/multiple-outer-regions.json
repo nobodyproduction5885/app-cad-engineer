@@ -1,0 +1,12 @@
+{
+  "protocolVersion": 5,
+  "requestId": "fixture-v5-multiple-outers",
+  "command": { "type": "evaluate-document", "document": {
+    "documentVersion": 1, "units": "millimeter",
+    "sketches": [{ "id": "disjoint", "name": "Disjoint circles", "plane": "xy", "entities": [
+      { "type": "circle", "id": "first", "center": { "x": 0, "y": 0 }, "radius": 1 },
+      { "type": "circle", "id": "second", "center": { "x": 4, "y": 0 }, "radius": 1 }
+    ], "constraints": [] }],
+    "features": [{ "type": "extrude", "id": "body", "name": "Body", "sketchId": "disjoint", "distance": 2 }]
+  } }
+}

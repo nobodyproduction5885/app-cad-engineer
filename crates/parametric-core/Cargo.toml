@@ -1,0 +1,13 @@
+[package]
+name = "parametric-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license-file.workspace = true
+
+[dependencies]
+geometry-kernel = { path = "../geometry-kernel" }
+constraint-solver = { path = "../constraint-solver" }
+nalgebra = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

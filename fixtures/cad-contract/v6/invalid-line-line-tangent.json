@@ -1,0 +1,20 @@
+{
+  "documentVersion": 6,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "s",
+      "name": "Wrong kinds",
+      "plane": "xy",
+      "entities": [
+        { "type": "line", "id": "first", "start": { "x": 0, "y": 0 }, "end": { "x": 1, "y": 0 } },
+        { "type": "line", "id": "second", "start": { "x": 1, "y": 0 }, "end": { "x": 1, "y": 1 } }
+      ],
+      "constraints": [
+        { "type": "coincident", "id": "contact", "first": { "entityId": "first", "point": "end" }, "second": { "entityId": "second", "point": "start" } },
+        { "type": "tangent", "id": "tangent", "first": { "entityId": "first", "point": "end" }, "second": { "entityId": "second", "point": "start" } }
+      ]
+    }
+  ],
+  "features": []
+}

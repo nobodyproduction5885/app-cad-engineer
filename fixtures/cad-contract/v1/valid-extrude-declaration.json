@@ -1,0 +1,29 @@
+{
+  "documentVersion": 1,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "sketch-profile",
+      "name": "Declared profile",
+      "plane": "xy",
+      "entities": [
+        {
+          "type": "circle",
+          "id": "profile-circle",
+          "center": { "x": 0.0, "y": 0.0 },
+          "radius": 8.0
+        }
+      ],
+      "constraints": []
+    }
+  ],
+  "features": [
+    {
+      "type": "extrude",
+      "id": "feature-extrude",
+      "name": "Declared extrusion",
+      "sketchId": "sketch-profile",
+      "distance": 12.0
+    }
+  ]
+}

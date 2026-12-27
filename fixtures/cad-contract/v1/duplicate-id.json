@@ -1,0 +1,21 @@
+{
+  "documentVersion": 1,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "duplicate",
+      "name": "Duplicate identifiers",
+      "plane": "xy",
+      "entities": [
+        {
+          "type": "circle",
+          "id": "duplicate",
+          "center": { "x": 0.0, "y": 0.0 },
+          "radius": 1.0
+        }
+      ],
+      "constraints": []
+    }
+  ],
+  "features": []
+}

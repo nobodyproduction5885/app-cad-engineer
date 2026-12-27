@@ -1,0 +1,1 @@
+{"documentVersion":4,"units":"millimeter","sketches":[{"id":"s","name":"S","plane":"xy","entities":[{"type":"circle","id":"circle","center":{"x":0,"y":0},"radius":1}],"constraints":[{"type":"radial-dimension","id":"circle","curveId":"circle","mode":"radius","value":1}]}],"features":[]}

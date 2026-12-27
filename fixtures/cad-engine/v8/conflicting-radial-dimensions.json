@@ -1,0 +1,43 @@
+{
+  "protocolVersion": 8,
+  "requestId": "fixture-v8-conflict",
+  "command": {
+    "type": "evaluate-document",
+    "document": {
+      "documentVersion": 4,
+      "units": "millimeter",
+      "sketches": [
+        {
+          "id": "conflict",
+          "name": "Conflicting radial targets",
+          "plane": "xy",
+          "entities": [
+            {
+              "type": "circle",
+              "id": "circle",
+              "center": { "x": 0.0, "y": 0.0 },
+              "radius": 2.0
+            }
+          ],
+          "constraints": [
+            {
+              "type": "radial-dimension",
+              "id": "radius",
+              "curveId": "circle",
+              "mode": "radius",
+              "value": 2.0
+            },
+            {
+              "type": "radial-dimension",
+              "id": "diameter",
+              "curveId": "circle",
+              "mode": "diameter",
+              "value": 6.0
+            }
+          ]
+        }
+      ],
+      "features": []
+    }
+  }
+}

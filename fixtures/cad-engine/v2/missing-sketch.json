@@ -1,0 +1,1 @@
+{"protocolVersion":2,"requestId":"invalid-missing-sketch","command":{"type":"evaluate-extrude","featureId":"extrude-1","document":{"documentVersion":1,"units":"millimeter","sketches":[],"features":[{"type":"extrude","id":"extrude-1","name":"Missing sketch","sketchId":"absent","distance":2}]}}}

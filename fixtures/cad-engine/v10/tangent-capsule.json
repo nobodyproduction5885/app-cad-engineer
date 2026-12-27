@@ -1,0 +1,221 @@
+{
+  "protocolVersion": 10,
+  "requestId": "capsule-tangent",
+  "command": {
+    "type": "evaluate-document",
+    "document": {
+      "documentVersion": 6,
+      "units": "millimeter",
+      "sketches": [
+        {
+          "id": "capsule-sketch",
+          "name": "Tangent capsule",
+          "plane": "xy",
+          "entities": [
+            {
+              "type": "line",
+              "id": "top",
+              "start": {
+                "x": 3,
+                "y": 1
+              },
+              "end": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            {
+              "type": "line",
+              "id": "bottom",
+              "start": {
+                "x": -3,
+                "y": -1
+              },
+              "end": {
+                "x": 3,
+                "y": -1
+              }
+            },
+            {
+              "type": "arc",
+              "id": "right",
+              "center": {
+                "x": 3,
+                "y": 0
+              },
+              "radius": 1,
+              "startAngle": -1.5707963267948966,
+              "endAngle": 1.5707963267948966
+            },
+            {
+              "type": "arc",
+              "id": "left",
+              "center": {
+                "x": -3,
+                "y": 0
+              },
+              "radius": 1,
+              "startAngle": 1.5707963267948966,
+              "endAngle": 4.71238898038469
+            }
+          ],
+          "constraints": [
+            {
+              "type": "coincident",
+              "id": "join-top-right",
+              "first": {
+                "entityId": "top",
+                "point": "start"
+              },
+              "second": {
+                "entityId": "right",
+                "point": "end"
+              }
+            },
+            {
+              "type": "coincident",
+              "id": "join-top-left",
+              "first": {
+                "entityId": "top",
+                "point": "end"
+              },
+              "second": {
+                "entityId": "left",
+                "point": "start"
+              }
+            },
+            {
+              "type": "coincident",
+              "id": "join-bottom-left",
+              "first": {
+                "entityId": "bottom",
+                "point": "start"
+              },
+              "second": {
+                "entityId": "left",
+                "point": "end"
+              }
+            },
+            {
+              "type": "coincident",
+              "id": "join-bottom-right",
+              "first": {
+                "entityId": "bottom",
+                "point": "end"
+              },
+              "second": {
+                "entityId": "right",
+                "point": "start"
+              }
+            },
+            {
+              "type": "tangent",
+              "id": "tangent-top-right",
+              "first": {
+                "entityId": "top",
+                "point": "start"
+              },
+              "second": {
+                "entityId": "right",
+                "point": "end"
+              }
+            },
+            {
+              "type": "tangent",
+              "id": "tangent-top-left",
+              "first": {
+                "entityId": "top",
+                "point": "end"
+              },
+              "second": {
+                "entityId": "left",
+                "point": "start"
+              }
+            },
+            {
+              "type": "tangent",
+              "id": "tangent-bottom-left",
+              "first": {
+                "entityId": "bottom",
+                "point": "start"
+              },
+              "second": {
+                "entityId": "left",
+                "point": "end"
+              }
+            },
+            {
+              "type": "tangent",
+              "id": "tangent-bottom-right",
+              "first": {
+                "entityId": "bottom",
+                "point": "end"
+              },
+              "second": {
+                "entityId": "right",
+                "point": "start"
+              }
+            },
+            {
+              "type": "fixed-point",
+              "id": "center-right",
+              "point": {
+                "entityId": "right",
+                "point": "center"
+              },
+              "position": {
+                "x": 3,
+                "y": 0
+              }
+            },
+            {
+              "type": "fixed-point",
+              "id": "center-left",
+              "point": {
+                "entityId": "left",
+                "point": "center"
+              },
+              "position": {
+                "x": -3,
+                "y": 0
+              }
+            },
+            {
+              "type": "horizontal",
+              "id": "horizontal-top",
+              "lineId": "top"
+            },
+            {
+              "type": "horizontal",
+              "id": "horizontal-bottom",
+              "lineId": "bottom"
+            },
+            {
+              "type": "equal-radius",
+              "id": "equal-radius",
+              "firstCurveId": "right",
+              "secondCurveId": "left"
+            },
+            {
+              "type": "radial-dimension",
+              "id": "radius-authority",
+              "curveId": "right",
+              "mode": "radius",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "features": [
+        {
+          "type": "extrude",
+          "id": "capsule-body",
+          "name": "Capsule body",
+          "sketchId": "capsule-sketch",
+          "distance": 2,
+          "operation": "new-body"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "assembly-system"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license-file.workspace = true
+
+[dependencies]
+geometry-kernel = { path = "../geometry-kernel" }
+nalgebra = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

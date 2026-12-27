@@ -1,0 +1,67 @@
+{
+  "protocolVersion": 4,
+  "requestId": "fixture-v4-two-body",
+  "command": {
+    "type": "evaluate-document",
+    "document": {
+      "documentVersion": 1,
+      "units": "millimeter",
+      "sketches": [
+        {
+          "id": "sketch-a",
+          "name": "Sketch A",
+          "plane": "xy",
+          "entities": [
+            { "type": "line", "id": "line-1", "start": { "x": 0, "y": 0 }, "end": { "x": 4, "y": 0 } },
+            { "type": "line", "id": "line-2", "start": { "x": 4, "y": 0 }, "end": { "x": 4, "y": 3 } },
+            { "type": "line", "id": "line-3", "start": { "x": 4, "y": 3 }, "end": { "x": 0, "y": 3 } },
+            { "type": "line", "id": "line-4", "start": { "x": 0, "y": 3 }, "end": { "x": 0, "y": 0 } }
+          ],
+          "constraints": [
+            {
+              "type": "fixed-point",
+              "id": "constraint-1",
+              "point": { "entityId": "line-1", "point": "start" },
+              "position": { "x": 0, "y": 0 }
+            },
+            {
+              "type": "distance",
+              "id": "constraint-2",
+              "first": { "entityId": "line-1", "point": "start" },
+              "second": { "entityId": "line-1", "point": "end" },
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sketch-b",
+          "name": "Sketch B",
+          "plane": "xy",
+          "entities": [
+            { "type": "line", "id": "line-5", "start": { "x": 6, "y": 0 }, "end": { "x": 8, "y": 0 } },
+            { "type": "line", "id": "line-6", "start": { "x": 8, "y": 0 }, "end": { "x": 8, "y": 2 } },
+            { "type": "line", "id": "line-7", "start": { "x": 8, "y": 2 }, "end": { "x": 6, "y": 2 } },
+            { "type": "line", "id": "line-8", "start": { "x": 6, "y": 2 }, "end": { "x": 6, "y": 0 } }
+          ],
+          "constraints": []
+        }
+      ],
+      "features": [
+        {
+          "type": "extrude",
+          "id": "body-a",
+          "name": "Body A",
+          "sketchId": "sketch-a",
+          "distance": 2
+        },
+        {
+          "type": "extrude",
+          "id": "body-b",
+          "name": "Body B",
+          "sketchId": "sketch-b",
+          "distance": 3
+        }
+      ]
+    }
+  }
+}

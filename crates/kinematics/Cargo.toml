@@ -1,0 +1,17 @@
+[package]
+name = "kinematics"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license-file.workspace = true
+
+[dependencies]
+assembly-system = { path = "../assembly-system" }
+nalgebra = { workspace = true }
+rapier3d = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+default = []
+physics = ["rapier3d"]

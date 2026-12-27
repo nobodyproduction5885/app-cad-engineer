@@ -1,0 +1,36 @@
+{
+  "name": "app-cad-engineer",
+  "version": "0.1.0",
+  "description": "An early-stage parametric CAD engineering prototype with a Rust geometry workspace and React frontend",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "setup": "rustup target add wasm32-unknown-unknown && npm ci",
+    "build": "cargo build --locked --workspace --release && npm run build --workspace frontend",
+    "build:rust": "cargo build --locked --workspace --release",
+    "build:wasm": "cargo build --locked --release --target wasm32-unknown-unknown -p geometry-kernel",
+    "generate:wasm-engine": "node scripts/generate-cad-engine-wasm.mjs",
+    "build:wasm-browser": "npm run generate:wasm-engine && npm run build:wasm-browser --workspace frontend && node scripts/check-cad-engine-web-build.mjs",
+    "test:actual-app-browser": "node scripts/test-actual-app-browser.mjs",
+    "dev": "npm run dev --workspace frontend",
+    "test": "cargo test --locked --workspace --all-targets && npm run test --workspace frontend",
+    "test:rust": "cargo test --locked --workspace --all-targets",
+    "test:contract": "cargo test --locked -p cad-contract && npm run test:contract --workspace frontend",
+    "test:engine": "cargo test --locked -p cad-engine && npm run test:engine --workspace frontend",
+    "test:workspace": "npm run test:workspace --workspace frontend",
+    "test:rendering": "npm run test:rendering --workspace frontend",
+    "test:sketch-core": "npm run test:sketch-core --workspace frontend",
+    "test:sketch-editor": "npm run test:sketch-editor --workspace frontend",
+    "test:sketch-diagnostics": "npm run test:sketch-diagnostics --workspace frontend",
+    "test:workspace-migration": "npm run test:workspace-migration --workspace frontend",
+    "test:browser-workspace": "npm run test:browser-workspace --workspace frontend",
+    "test:wasm-engine": "node scripts/test-cad-engine-wasm.mjs",
+    "check:wasm-artifacts": "node scripts/check-no-generated-wasm.mjs",
+    "lint": "cargo fmt --all -- --check && cargo clippy --locked --workspace --all-targets --all-features -- -D warnings && npm run lint --workspace frontend",
+    "format": "cargo fmt --all",
+    "clean": "cargo clean && node -e \"require('node:fs').rmSync('frontend/dist', { recursive: true, force: true })\""
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

@@ -1,0 +1,22 @@
+{
+  "documentVersion": 6,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "s",
+      "name": "Transitive tangent topology",
+      "plane": "xy",
+      "entities": [
+        { "type": "line", "id": "line", "start": { "x": 0, "y": 1 }, "end": { "x": 3, "y": 1 } },
+        { "type": "line", "id": "bridge", "start": { "x": 3, "y": 1 }, "end": { "x": 4, "y": 1 } },
+        { "type": "arc", "id": "arc", "center": { "x": 3, "y": 0 }, "radius": 1, "startAngle": 1.5707963267948966, "endAngle": -1.5707963267948966 }
+      ],
+      "constraints": [
+        { "type": "coincident", "id": "join-a", "first": { "entityId": "line", "point": "end" }, "second": { "entityId": "bridge", "point": "start" } },
+        { "type": "coincident", "id": "join-b", "first": { "entityId": "bridge", "point": "start" }, "second": { "entityId": "arc", "point": "start" } },
+        { "type": "tangent", "id": "tangent", "first": { "entityId": "arc", "point": "start" }, "second": { "entityId": "line", "point": "end" } }
+      ]
+    }
+  ],
+  "features": []
+}

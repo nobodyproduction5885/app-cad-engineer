@@ -1,0 +1,1 @@
+{"protocolVersion":2,"requestId":"invalid-wrong-kind","command":{"type":"evaluate-extrude","featureId":"feature-1","document":{"documentVersion":1,"units":"millimeter","sketches":[],"features":[{"type":"revolve","id":"feature-1","name":"Wrong kind"}]}}}

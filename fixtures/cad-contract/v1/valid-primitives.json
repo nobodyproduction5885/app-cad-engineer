@@ -1,0 +1,35 @@
+{
+  "documentVersion": 1,
+  "units": "millimeter",
+  "sketches": [
+    {
+      "id": "sketch-primitives",
+      "name": "Primitive entities",
+      "plane": "xy",
+      "entities": [
+        {
+          "type": "line",
+          "id": "line-1",
+          "start": { "x": 0.0, "y": 0.0 },
+          "end": { "x": 10.0, "y": 0.0 }
+        },
+        {
+          "type": "circle",
+          "id": "circle-1",
+          "center": { "x": 20.0, "y": 10.0 },
+          "radius": 5.0
+        },
+        {
+          "type": "arc",
+          "id": "arc-1",
+          "center": { "x": 40.0, "y": 10.0 },
+          "radius": 4.0,
+          "startAngle": 0.0,
+          "endAngle": 1.5707963267948966
+        }
+      ],
+      "constraints": []
+    }
+  ],
+  "features": []
+}

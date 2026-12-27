@@ -1,0 +1,14 @@
+{
+  "documentVersion": 1,
+  "units": "millimeter",
+  "sketches": [],
+  "features": [
+    {
+      "type": "extrude",
+      "id": "feature-1",
+      "name": "Missing sketch",
+      "sketchId": "sketch-1",
+      "distance": 10.0
+    }
+  ]
+}
