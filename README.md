@@ -1,25 +1,36 @@
 # CAD Engineer
 
-Edit constrained sketches and geometry using a Rust engine and browser interface.
+**Application** · Source under review
 
-## Source overview
+Experiment with constrained sketches and geometry in a browser interface backed by Rust.
 
-The workspace includes `crates/`, `frontend/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `package.json`, `Cargo.toml` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`crates/constraint-solver/src/lib.rs`](crates/constraint-solver/src/lib.rs).
 
-## Local data
+Start with the fixed-point test and compare it with the unsupported-constraint test. The parametric core also limits sketch-to-profile evaluation and assembly rebuild.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+The solver rejects angle, parallel, perpendicular and point-on-plane constraints. Start with a supported distance or fixed-point example.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Install dependencies with npm ci --ignore-scripts and run npm run build.
-- Check Rust with cargo check --locked --manifest-path Cargo.toml after preparing any desktop resources. This does not produce an installer.
+## Check the source
+
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+```
+
+The root build also needs Rust. The browser work lives under `frontend/`.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.

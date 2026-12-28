@@ -32,5 +32,8 @@
     "format": "cargo fmt --all",
     "clean": "cargo clean && node -e \"require('node:fs').rmSync('frontend/dist', { recursive: true, force: true })\""
   },
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "SEE LICENSE IN LICENSE",
+  "overrides": {
+    "minimatch": "11.0.28"
+  }
 }

@@ -20,7 +20,6 @@ license-file = "LICENSE"
 [workspace.dependencies]
 # Core dependencies
 nalgebra = { version = "0.33", features = ["serde-serialize"] }
-parry3d = "0.17"
 rapier3d = "0.34"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0", features = ["float_roundtrip"] }
