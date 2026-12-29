@@ -20,7 +20,7 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
-Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the full command list. Start in a clean checkout at the repository root.
 
 ```sh
 npm ci --ignore-scripts
@@ -28,6 +28,8 @@ npm run build
 ```
 
 The root build also needs Rust. The browser work lives under `frontend/`.
+
+The [constraint solver](crates/constraint-solver/src/lib.rs) includes unit tests. Use `cargo test --locked -p constraint-solver` for that component. The `test:actual-app-browser` runner is absent from this checkout. Keep the optional physics feature off while reviewing unfamiliar files and read the [physics dependency notes](SECURITY.md).
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
